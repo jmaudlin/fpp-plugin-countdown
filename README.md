@@ -64,8 +64,9 @@ the text fits your matrix. Saving settings does not start the countdown.
 
 Use FPP's Plugin Manager to check for and install updates. This plugin tracks
 the repository's `main` branch, so updates are not limited to tagged releases.
-Stop an active countdown before updating, then check your settings before
-starting it again.
+Updating keeps your settings, and so does Reinstall; only Uninstall removes
+them. Stop an active countdown before updating, then check your settings
+before starting it again.
 
 ## Schedule automatic starts
 
@@ -128,7 +129,7 @@ target dates, model names, remaining time and errors in
 Status is overwritten each run. The plugin provides no log age limit or delete
 button; logs remain until removed manually or managed by FPP's logging tools.
 Uninstall removes the settings and runtime data after stopping the worker,
-but leaves the log. Package removal is managed separately by FPP.
+but leaves the log. Reinstall and Update keep the settings. Package removal is managed separately by FPP.
 
 The eight-key disclosure in `pluginInfo.json` is used by FPP's install dialog.
 

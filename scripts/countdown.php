@@ -30,8 +30,10 @@ try {
             if (is_file($path)) unlink($path);
         }
         if (is_dir(dataDir()) && !rmdir(dataDir())) throw new RuntimeException('Countdown data directory is not empty.');
+        // FPP sets FPP_PLUGIN_REINSTALL=1 for the uninstall half of a Reinstall:
+        // keep the settings then, so a Reinstall does not lose them.
         $configPath = $settings['configDirectory'] . '/plugin.' . PlaylistCountdown\PLUGIN;
-        if (is_file($configPath)) unlink($configPath);
+        if (getenv('FPP_PLUGIN_REINSTALL') !== '1' && is_file($configPath)) unlink($configPath);
         exit(0);
     }
     if ($action === 'status') { echo json_encode(status(), JSON_PRETTY_PRINT) . "\n"; exit(0); }

@@ -26,7 +26,7 @@
       {"kind": "service", "what": "Starts a background countdown worker on request; stops at completion or Stop. No boot service is installed."}
     ],
     "closedCode": false,
-    "other": "Settings are stored in config/plugin.fpp-plugin-countdown. Runtime status, lock and stop files are in plugindata/fpp-plugin-countdown. The plugin uses FPP's existing web server and local overlay API, including activating, drawing on and clearing the selected display model. Status is overwritten each run; logs have no plugin-defined age limit or delete button. Uninstall stops the worker and removes its settings and runtime data, but leaves its log. Package removal is managed separately by FPP. Source for the plugin and its package dependencies is public."
+    "other": "Settings are stored in config/plugin.fpp-plugin-countdown. Runtime status, lock and stop files are in plugindata/fpp-plugin-countdown. The plugin uses FPP's existing web server and local overlay API, including activating, drawing on and clearing the selected display model. Status is overwritten each run; logs have no plugin-defined age limit or delete button. Uninstall stops the worker and removes its settings and runtime data, but leaves its log. Reinstall and Update keep the settings. Package removal is managed separately by FPP. Source for the plugin and its package dependencies is public."
   },
   "versions": [{
     "minFPPVersion": "10.0", "maxFPPVersion": "0", "branch": "main", "sha": "",
