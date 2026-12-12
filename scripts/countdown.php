@@ -45,15 +45,8 @@ try {
     $c = loadConfig();
     if (!$c['enabled']) throw new RuntimeException('Enable the plugin and save its settings first.');
     $playlist = null;
-    if ($c['mode'] === 'playlist') {
-        try { $playlist = nextScheduledPlaylist(new DateTimeImmutable()); }
-        catch (PlaylistCountdown\NoPlaylistScheduled $e) {
-            writeState(['phase' => 'skipped', 'reason' => $e->getMessage()]);
-            logEntry('SKIP ' . $e->getMessage());
-            exit(0);
-        }
-        $end = $playlist['start'];
-    } else {
+    $end = null;
+    if ($c['mode'] !== 'playlist') {
         $end = target($c, new DateTimeImmutable(), in_array('--force', $argv, true));
         if (!$end) {
             writeState(['phase' => 'skipped', 'reason' => 'Outside configured countdown window.']);
@@ -62,7 +55,7 @@ try {
         }
     }
     if (is_file(dataDir() . '/stop')) unlink(dataDir() . '/stop');
-    writeState(['phase' => 'starting', 'target' => $end->format(DATE_ATOM), 'model' => $c['model'], 'playlist' => $playlist['name'] ?? null]);
+    writeState(['phase' => 'starting', 'target' => $end?->format(DATE_ATOM), 'model' => $c['model']]);
     if ($action === 'start') {
         $pid = pcntl_fork();
         if ($pid === -1) throw new RuntimeException('Could not start countdown worker.');
@@ -72,6 +65,25 @@ try {
         $stdin = fopen('/dev/null', 'r');
         $stdout = fopen(logPath(), 'a');
         $stderr = fopen(logPath(), 'a');
+    }
+    // Look up the playlist only after the fork. A scheduler or Start-now
+    // command runs start.sh from fppd, and fppd waits for it to exit; asking
+    // fppd for its status before then timed out on a player.
+    if ($c['mode'] === 'playlist') {
+        for ($attempt = 1; ; $attempt++) {
+            try { $playlist = nextScheduledPlaylist(new DateTimeImmutable()); break; }
+            catch (PlaylistCountdown\NoPlaylistScheduled $e) {
+                writeState(['phase' => 'skipped', 'reason' => $e->getMessage()]);
+                logEntry('SKIP ' . $e->getMessage());
+                exit(0);
+            } catch (RuntimeException $e) {
+                if ($attempt >= 3) throw $e;
+                logEntry('WARN could not read FPP schedule (attempt ' . $attempt . '): ' . $e->getMessage());
+                sleep(2);
+            }
+        }
+        $end = $playlist['start'];
+        writeState(['phase' => 'starting', 'target' => $end->format(DATE_ATOM), 'model' => $c['model'], 'playlist' => $playlist['name']]);
     }
     $stop = false;
     $overlay = false;

@@ -71,7 +71,7 @@ require_once __DIR__ . '/lib/countdown.php';
             <ol class="ps-3"><li class="mb-2">Enable the countdown and save your settings here.</li><li class="mb-2">In FPP’s scheduler, add a command entry using <strong>Playlist Countdown Start</strong>.</li><li class="mb-2">Choose the days and time to begin displaying the countdown. If you use a time window, choose a time inside it.</li><li>To stop early, schedule <strong>Playlist Countdown Stop</strong> or use the Stop button here.</li></ol>
             <p class="small">For a one-time event, schedule the command for a time before the event.</p>
             <p class="small">The countdown runs independently after it starts. Stopping a playlist does not stop it.</p>
-            <p class="small mb-0">Stop any other effect using the same display model before starting this countdown.</p>
+            <p class="small mb-0">Starting the countdown stops any other effect on the same display model. When the countdown ends, the model is left disabled.</p>
           </section>
         </div>
       </div>
@@ -166,7 +166,7 @@ require_once __DIR__ . '/lib/countdown.php';
       const s = await request(base + 'status');
       const badge = root.querySelector('#dc-status');
       badge.className = 'badge text-wrap text-break ' + (s.running ? 'text-bg-success' : s.state.error ? 'text-bg-danger' : 'text-bg-secondary');
-      badge.textContent = s.running ? 'Running · ends ' + displayTime(s.state.target, s.timezone) + (s.state.playlist ? ' · ' + s.state.playlist : '') : s.state.error ? 'Stopped · ' + s.state.error : s.state.reason ? 'Stopped · ' + s.state.reason : 'Stopped';
+      badge.textContent = s.running && !s.state.target ? 'Starting…' : s.running ? 'Running · ends ' + displayTime(s.state.target, s.timezone) + (s.state.playlist ? ' · ' + s.state.playlist : '') : s.state.error ? 'Stopped · ' + s.state.error : s.state.reason ? 'Stopped · ' + s.state.reason : 'Stopped';
       root.querySelector('#dc-clock').textContent = 'FPP clock: ' + displayTime(s.deviceTime, s.timezone) + ' (' + s.timezone + '). All times on this page use this timezone.';
     } catch (e) { root.querySelector('#dc-status').textContent = 'Status unavailable: ' + e.message; }
   }
