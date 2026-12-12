@@ -1,0 +1,5 @@
+[
+  {"name": "Playlist Countdown Start", "script": "start.sh", "args": []},
+  {"name": "Playlist Countdown Start Now", "script": "start-now.sh", "args": []},
+  {"name": "Playlist Countdown Stop", "script": "stop.sh", "args": []}
+]
