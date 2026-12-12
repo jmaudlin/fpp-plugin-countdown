@@ -117,10 +117,12 @@ try {
             'FontSize' => $c['fontSize'], 'AntiAlias' => true, 'Position' => 'Center', 'PixelsPerSecond' => 0]);
     };
     if ($shouldStop()) exit(0);
-    // Refuse an already active overlay rather than erasing another effect.
+    // Take the model over: whatever is on it stops. FPP's fill evicts a running
+    // effect; the model is set Disabled again when the countdown ends.
     $model = api($url);
     if ((int)($model['isActive'] ?? $model['State'] ?? 0) !== 0 || !empty($model['effectRunning']) || !empty($model['isLocked'])) {
-        throw new RuntimeException('Selected overlay is already active or locked. Stop its current effect first.');
+        logEntry('TAKEOVER model was active (state=' . (int)($model['isActive'] ?? $model['State'] ?? 0)
+            . ($model['effectName'] ?? '' ? ', effect=' . $model['effectName'] : '') . '); stopping it');
     }
     $overlay = true;
     api($url . '/fill', ['RGB' => [0, 0, 0]]);
