@@ -140,7 +140,7 @@ try {
     }
     $overlay = true;
     api($url . '/fill', ['RGB' => [0, 0, 0]]);
-    api($url . '/state', ['State' => 1]);
+    api($url . '/state', ['State' => 3]); // Transparent RGB: black pixels show what is underneath
     logEntry('START target=' . $end->format(DATE_ATOM) . ' model=' . $c['model'] . ($playlist ? ' playlist=' . $playlist['name'] : ''));
     writeState(['phase' => 'running', 'target' => $end->format(DATE_ATOM), 'model' => $c['model'], 'playlist' => $playlist['name'] ?? null]);
     $lastMessage = null;
