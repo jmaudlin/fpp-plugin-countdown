@@ -5,12 +5,15 @@ namespace PlaylistCountdown;
 
 const PLUGIN = 'fpp-plugin-countdown';
 
+/** FPP pixel overlay states the countdown can run in (FPP's PixelState values). */
+const OVERLAY_STATES = ['enabled' => 1, 'transparent' => 2, 'transparentRGB' => 3];
+
 function defaults(): array
 {
     return [
         'enabled' => false, 'mode' => 'daily', 'targetTime' => '17:30:00',
         'eventDate' => '', 'useWindow' => true, 'startTime' => '16:00:00',
-        'model' => '', 'heading' => 'Show begins in:', 'font' => 'NimbusSans-Regular',
+        'model' => '', 'overlayMode' => 'transparentRGB', 'heading' => 'Show begins in:', 'font' => 'NimbusSans-Regular',
         'fontSize' => 16, 'showHours' => true, 'showMinutes' => true,
         'showSeconds' => true, 'completionMessage' => '', 'holdSeconds' => 3,
         'headingColor' => '#FFFFFF', 'timerColor' => '#FFFFFF',
@@ -35,6 +38,7 @@ function validate(array $input): array
         $c[$key] = $v;
     }
     if (!in_array($c['mode'], ['daily', 'event', 'playlist'], true)) throw new \InvalidArgumentException('Choose a daily time, an event date or the next scheduled playlist.');
+    if (!array_key_exists($c['overlayMode'], OVERLAY_STATES)) throw new \InvalidArgumentException('Choose an overlay mode.');
     foreach (['headingColor', 'timerColor'] as $key) {
         if (!preg_match('/^#[0-9a-fA-F]{6}$/', $c[$key])) throw new \InvalidArgumentException('Choose a valid six-digit text color.');
         $c[$key] = strtoupper($c[$key]);

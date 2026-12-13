@@ -119,8 +119,8 @@ FPP installs the `python3-pil` package. Separate-color rendering reads installed
 font files directly and does not require `fontconfig` or `fc-list`.
 Starting the countdown
 launches a background worker that exits at completion or when stopped; no boot
-service is installed. The selected overlay is activated in Transparent RGB mode (black pixels show the
-channel data underneath), drawn on, and cleared.
+service is installed. The selected overlay is activated in the overlay mode chosen in settings (Transparent RGB by default:
+black pixels show the channel data underneath), drawn on, and cleared.
 
 Operator settings are saved in `config/plugin.fpp-plugin-countdown`.
 Runtime status, lock and stop files are in
